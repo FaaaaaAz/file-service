@@ -492,7 +492,7 @@
                 progressFill.style.width = '60%';
                 progressFill.textContent = '60%';
 
-                const response = await fetch('/api/upload', {
+                const response = await fetch('http://3.144.212.26:9000/api/upload', {
                     method: 'POST',
                     body: formData
                 });
@@ -536,7 +536,7 @@
             filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>Loading files...</p></div>';
 
             try {
-                const response = await fetch('/api/files');
+                const response = await fetch('http://3.144.212.26:9000/api/files');
                 const result = await response.json();
 
                 if (result.success && result.files.length > 0) {
@@ -589,7 +589,7 @@
         // Descargar archivo
         async function downloadFile(filename) {
             try {
-                const response = await fetch(`/api/download/${encodeURIComponent(filename)}`);
+                const response = await fetch(`http://3.144.212.26:9000/api/download/${encodeURIComponent(filename)}`);
                 const result = await response.json();
 
                 if (result.success) {
@@ -607,7 +607,7 @@
             if (!confirm(`¿Estás seguro de eliminar "${filename}"?`)) return;
 
             try {
-                const response = await fetch(`/api/delete/${encodeURIComponent(filename)}`, {
+                const response = await fetch(`http://3.144.212.26:9000/api/delete/${encodeURIComponent(filename)}`, {
                     method: 'DELETE'
                 });
                 const result = await response.json();
