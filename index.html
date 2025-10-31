@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Innovatech File Server - AWS S3</title>
+    <title>CloudFiles - AWS S3 Storage</title>
     <style>
         * {
             margin: 0;
@@ -12,67 +12,74 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0f172a;
             min-height: 100vh;
-            padding: 20px;
+            padding: 0;
+            color: #e2e8f0;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            overflow: hidden;
+            background: #1e293b;
+            min-height: 100vh;
         }
 
         header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px;
-            text-align: center;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
+            padding: 50px 40px;
+            border-bottom: 3px solid #0891b2;
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
         }
 
         header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
+            font-size: 3em;
+            margin-bottom: 8px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            color: white;
         }
 
         header p {
-            font-size: 1.2em;
-            opacity: 0.9;
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+            color: #f0f9ff;
         }
 
         .content {
-            padding: 40px;
+            padding: 50px 40px;
         }
 
         .upload-section {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 30px;
-            border: 3px dashed #667eea;
+            background: linear-gradient(145deg, #334155 0%, #1e293b 100%);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 2px solid #475569;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         }
 
         .upload-section:hover {
-            border-color: #764ba2;
-            transform: translateY(-2px);
+            border-color: #06b6d4;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 48px rgba(6, 182, 212, 0.2);
         }
 
         .upload-section h2 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 1.8em;
+            color: #f1f5f9;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 600;
         }
 
         .file-input-wrapper {
             position: relative;
             display: inline-block;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         .file-input-wrapper input[type="file"] {
@@ -82,238 +89,274 @@
 
         .file-input-label {
             display: inline-block;
-            padding: 15px 40px;
-            background: #667eea;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
             color: white;
-            border-radius: 10px;
+            border-radius: 12px;
             cursor: pointer;
-            font-size: 1.1em;
+            font-size: 1.05em;
+            font-weight: 600;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
         }
 
         .file-input-label:hover {
-            background: #764ba2;
-            transform: scale(1.05);
+            background: linear-gradient(135deg, #0284c7, #0891b2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(6, 182, 212, 0.5);
         }
 
         .file-name {
-            margin: 15px 0;
-            font-size: 1.1em;
-            color: #555;
-            min-height: 25px;
+            margin: 20px 0;
+            font-size: 1.05em;
+            color: #cbd5e1;
+            min-height: 28px;
+            font-weight: 500;
         }
 
         .btn-upload {
-            padding: 15px 50px;
-            background: #28a745;
+            padding: 18px 55px;
+            background: linear-gradient(135deg, #10b981, #059669);
             color: white;
             border: none;
-            border-radius: 10px;
-            font-size: 1.1em;
+            border-radius: 12px;
+            font-size: 1.05em;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
         }
 
         .btn-upload:hover {
-            background: #218838;
-            transform: scale(1.05);
+            background: linear-gradient(135deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 28px rgba(16, 185, 129, 0.5);
         }
 
         .btn-upload:disabled {
-            background: #ccc;
+            background: #475569;
             cursor: not-allowed;
             transform: none;
+            box-shadow: none;
         }
 
         .progress-bar {
             width: 100%;
-            height: 30px;
-            background: #e9ecef;
-            border-radius: 15px;
-            margin: 20px 0;
+            height: 8px;
+            background: #334155;
+            border-radius: 20px;
+            margin: 25px 0;
             overflow: hidden;
             display: none;
         }
 
         .progress-bar-fill {
             height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(90deg, #0ea5e9 0%, #06b6d4 50%, #14b8a6 100%);
             width: 0%;
             transition: width 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 0.75em;
         }
 
         .message {
-            margin: 20px 0;
-            padding: 15px;
-            border-radius: 10px;
+            margin: 25px 0;
+            padding: 18px 24px;
+            border-radius: 12px;
             display: none;
+            font-weight: 500;
         }
 
         .message.success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 2px solid #10b981;
         }
 
         .message.error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 2px solid #ef4444;
         }
 
         .files-section {
-            margin-top: 40px;
+            margin-top: 50px;
         }
 
         .files-section h2 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 1.8em;
+            color: #f1f5f9;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 600;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .btn-refresh {
-            padding: 10px 20px;
-            background: #667eea;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #0ea5e9, #06b6d4);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 1em;
+            font-size: 0.95em;
+            font-weight: 600;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.3);
         }
 
         .btn-refresh:hover {
-            background: #764ba2;
+            background: linear-gradient(135deg, #0284c7, #0891b2);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(6, 182, 212, 0.4);
         }
 
         .files-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 30px;
         }
 
         .file-card {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 12px;
-            padding: 20px;
+            background: linear-gradient(145deg, #334155 0%, #1e293b 100%);
+            border: 2px solid #475569;
+            border-radius: 16px;
+            padding: 24px;
             transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
         }
 
         .file-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(6, 182, 212, 0.3);
+            border-color: #06b6d4;
         }
 
         .file-icon {
-            font-size: 3em;
+            font-size: 3.5em;
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
         }
 
         .file-name-display {
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 10px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 12px;
             word-break: break-all;
+            font-size: 1.05em;
         }
 
         .file-info {
-            font-size: 0.9em;
-            color: #666;
-            margin-bottom: 5px;
+            font-size: 0.88em;
+            color: #94a3b8;
+            margin-bottom: 6px;
         }
 
         .file-actions {
             display: flex;
-            gap: 10px;
-            margin-top: 15px;
+            gap: 12px;
+            margin-top: 18px;
         }
 
         .btn-download, .btn-delete {
             flex: 1;
-            padding: 10px;
+            padding: 12px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.9em;
+            font-weight: 600;
             transition: all 0.3s ease;
         }
 
         .btn-download {
-            background: #007bff;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
             color: white;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
         }
 
         .btn-download:hover {
-            background: #0056b3;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(59, 130, 246, 0.4);
         }
 
         .btn-delete {
-            background: #dc3545;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
             color: white;
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
         }
 
         .btn-delete:hover {
-            background: #c82333;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(239, 68, 68, 0.4);
         }
 
         .empty-state {
             text-align: center;
-            padding: 60px 20px;
-            color: #999;
+            padding: 80px 20px;
+            color: #64748b;
         }
 
         .empty-state-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
+            font-size: 5em;
+            margin-bottom: 24px;
+            opacity: 0.6;
         }
 
         .stats {
-            display: flex;
-            justify-content: space-around;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-            gap: 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px 30px;
-            border-radius: 12px;
+            background: linear-gradient(145deg, #334155 0%, #1e293b 100%);
+            border: 2px solid #475569;
+            padding: 30px;
+            border-radius: 16px;
             text-align: center;
-            flex: 1;
-            min-width: 200px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: #06b6d4;
+            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.2);
         }
 
         .stat-value {
-            font-size: 2em;
-            font-weight: bold;
-            margin-bottom: 5px;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .stat-label {
-            font-size: 0.9em;
-            opacity: 0.9;
+            font-size: 0.95em;
+            color: #94a3b8;
+            font-weight: 500;
         }
 
         footer {
-            background: #2c3e50;
-            color: white;
+            background: #0f172a;
+            color: #94a3b8;
             text-align: center;
-            padding: 20px;
-            margin-top: 40px;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 2px solid #334155;
         }
 
         @media (max-width: 768px) {
@@ -322,11 +365,15 @@
             }
 
             header h1 {
-                font-size: 1.8em;
+                font-size: 2em;
             }
 
-            .stat-card {
-                min-width: 150px;
+            .content {
+                padding: 30px 20px;
+            }
+
+            header {
+                padding: 35px 20px;
             }
         }
     </style>
@@ -334,8 +381,8 @@
 <body>
     <div class="container">
         <header>
-            <h1>🗂️ Innovatech File Server</h1>
-            <p>Sistema de Almacenamiento en AWS S3</p>
+            <h1>☁️ CloudFiles Manager</h1>
+            <p>AWS S3 Cloud Storage Solution</p>
         </header>
 
         <div class="content">
@@ -343,28 +390,28 @@
             <div class="stats">
                 <div class="stat-card">
                     <div class="stat-value" id="total-files">0</div>
-                    <div class="stat-label">Archivos Totales</div>
+                    <div class="stat-label">Total Files</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="total-size">0 KB</div>
-                    <div class="stat-label">Espacio Usado</div>
+                    <div class="stat-label">Storage Used</div>
                 </div>
             </div>
 
             <!-- Sección de Subida -->
             <div class="upload-section">
-                <h2>📤 Subir Archivo</h2>
+                <h2>⬆️ Upload File</h2>
                 <div class="file-input-wrapper">
                     <input type="file" id="file-input" accept="*/*">
                     <label for="file-input" class="file-input-label">
-                        Seleccionar Archivo
+                        Choose File
                     </label>
                 </div>
                 <div class="file-name" id="selected-file">
-                    Ningún archivo seleccionado
+                    No file selected
                 </div>
                 <button class="btn-upload" id="upload-btn" disabled onclick="uploadFile()">
-                    Subir a S3
+                    Upload to Cloud
                 </button>
                 <div class="progress-bar" id="progress-bar">
                     <div class="progress-bar-fill" id="progress-fill">0%</div>
@@ -375,20 +422,20 @@
             <!-- Sección de Archivos -->
             <div class="files-section">
                 <h2>
-                    📁 Archivos en S3
-                    <button class="btn-refresh" onclick="loadFiles()">🔄 Actualizar</button>
+                    � My Files
+                    <button class="btn-refresh" onclick="loadFiles()">↻ Refresh</button>
                 </h2>
                 <div class="files-grid" id="files-grid">
                     <div class="empty-state">
-                        <div class="empty-state-icon">📂</div>
-                        <p>No hay archivos. Sube tu primer archivo!</p>
+                        <div class="empty-state-icon">�</div>
+                        <p>No files yet. Upload your first file!</p>
                     </div>
                 </div>
             </div>
         </div>
 
         <footer>
-            <p>💻 Desarrollado con Python + AWS S3 | Innovatech Solutions</p>
+            <p>⚡ Powered by AWS S3 & Python | CloudFiles 2025</p>
         </footer>
     </div>
 
@@ -415,7 +462,7 @@
                     uploadBtn.disabled = false;
                 } else {
                     selectedFile = null;
-                    selectedFileName.textContent = 'Ningún archivo seleccionado';
+                    selectedFileName.textContent = 'No file selected';
                     uploadBtn.disabled = true;
                 }
             });
@@ -463,7 +510,7 @@
                     
                     // Resetear formulario
                     document.getElementById('file-input').value = '';
-                    document.getElementById('selected-file').textContent = 'Ningún archivo seleccionado';
+                    document.getElementById('selected-file').textContent = 'No file selected';
                     selectedFile = null;
                     uploadBtn.disabled = true;
                     
@@ -486,7 +533,7 @@
         // Cargar lista de archivos
         async function loadFiles() {
             const filesGrid = document.getElementById('files-grid');
-            filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>Cargando archivos...</p></div>';
+            filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>Loading files...</p></div>';
 
             try {
                 const response = await fetch('/api/files');
@@ -503,12 +550,12 @@
                     // Actualizar estadísticas
                     updateStats(result.files);
                 } else {
-                    filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📂</div><p>No hay archivos. Sube tu primer archivo!</p></div>';
+                    filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">�</div><p>No files yet. Upload your first file!</p></div>';
                     updateStats([]);
                 }
 
             } catch (error) {
-                filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>Error al cargar archivos</p></div>';
+                filesGrid.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>Error loading files</p></div>';
                 console.error('Error:', error);
             }
         }
@@ -524,14 +571,14 @@
             card.innerHTML = `
                 <div class="file-icon">${icon}</div>
                 <div class="file-name-display">${file.name}</div>
-                <div class="file-info">📊 Tamaño: ${formatFileSize(file.size)}</div>
-                <div class="file-info">📅 Subido: ${date}</div>
+                <div class="file-info">� Size: ${formatFileSize(file.size)}</div>
+                <div class="file-info">� Uploaded: ${date}</div>
                 <div class="file-actions">
                     <button class="btn-download" onclick="downloadFile('${file.name}')">
-                        ⬇️ Descargar
+                        ↓ Download
                     </button>
                     <button class="btn-delete" onclick="deleteFile('${file.name}')">
-                        🗑️ Eliminar
+                        × Delete
                     </button>
                 </div>
             `;
